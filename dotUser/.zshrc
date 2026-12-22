@@ -34,6 +34,8 @@ alias grep="grep --color=auto"
 alias date="date +%D' '%A' '%r"
 alias yz="yazi"
 alias ka="killall"
+alias e="exit"
+alias sd="shutdown -h now"
 
 # Shortcuts
 alias bs="brightnessctl s"
@@ -48,6 +50,7 @@ alias madc="mullvad connect"
 alias madd="mullvad disconnect"
 alias mads="mullvad status"
 alias mada="mullvad account"
+alias update-grub="sudo grub-mkconfig -o /boot/grub/grub.cfg"
 
 # Configuration Files
 alias hc="sudo nano ~/.config/hypr/hyprland.lua"

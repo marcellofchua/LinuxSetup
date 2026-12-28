@@ -1,4 +1,5 @@
 set linenumbers
+set tabsize 4
 set softwrap
 
 include "/usr/share/nano/*.nanorc"

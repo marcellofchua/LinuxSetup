@@ -13,9 +13,9 @@ outer-margin=6
 padding=6
 
 # Colors
-background-color=#1c1a14
-text-color=#cacbb9
-border-color=#cacbb9
+background-color=#1E1A1A
+text-color=#E8D5D5
+border-color=#E8D5D5
 
 # Text
 font="JetBrains Mono 12"

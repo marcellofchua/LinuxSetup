@@ -1,11 +1,3 @@
-
-#     ██╗░░░██╗████████╗░░░░░░██╗░░██╗  ░█████╗░░█████╗░███╗░░██╗███████╗██╗░██████╗░
-#     ╚██╗░██╔╝╚══██╔══╝░░░░░░╚██╗██╔╝  ██╔══██╗██╔══██╗████╗░██║██╔════╝██║██╔════╝░
-#     ░╚████╔╝░░░░██║░░░█████╗░╚███╔╝░  ██║░░╚═╝██║░░██║██╔██╗██║█████╗░░██║██║░░██╗░
-#     ░░╚██╔╝░░░░░██║░░░╚════╝░██╔██╗░  ██║░░██╗██║░░██╗██║╚████║██╔══╝░░██║██║░░╚██╗
-#     ░░░██║░░░░░░██║░░░░░░░░░██╔╝╚██╗  ╚█████╔╝╚█████╔╝██║░╚███║██║░░░░░██║╚██████╔╝
-#     ░░░╚═╝░░░░░░╚═╝░░░░░░░░░╚═╝░░╚═╝  ░╚════╝░░╚════╝░╚═╝░░╚══╝╚═╝░░░░░╚═╝░╚═════╝░
-
 # List of extensions to load automatically on startup
 CONFIG_AUTOLOADED_EXTENSIONS=""
 
@@ -84,11 +76,11 @@ CONFIG_NO_OF_RECENT="10"
 CONFIG_ENABLE_SEARCH_HISTORY="true"
 
 # Custom options passed directly to gum
-CONFIG_GUM_OPTS="--prompt.foreground #2ac3de --indicator.foreground #2ac3de --selected-indicator.foreground #2ac3de --unselected-prefix.foreground #585858 --header.foreground #2ac3de --text.foreground #c0caf5 --cursor-text.foreground #c0caf5 --match.foreground #2ac3de --placeholder.foreground #585858  --prompt  > --indicator ◆ --selected-prefix  ◉  --unselected-prefix  ○  --placeholder こんにちは..."
-CONFIG_GUM_INPUT_OPTS="--prompt.foreground #2ac3de --cursor.foreground #c0caf5 --placeholder こんにちは... --cursor.mode blink"
-CONFIG_GUM_PAGER_OPTS="--foreground #c0caf5 --line-number.foreground #585858 --match.foreground #2ac3de --match-highlight.foreground #1a1b26 --match-highlight.background #2ac3de --help.foreground #585858 --show-line-numbers --soft-wrap --border-foreground #2ac3de"
-CONFIG_GUM_SPIN_OPTS="--spinner dot --spinner.foreground #2ac3de --title.foreground #585858  --align left"
-CONFIG_GUM_CONFIRM_OPTS="--prompt.foreground #2ac3de --selected.foreground #1a1b26 --selected.background #2ac3de --unselected.foreground #585858"
+CONFIG_GUM_OPTS="--prompt.foreground #aa97b4 --indicator.foreground #aa97b4 --selected-indicator.foreground #aa97b4 --unselected-prefix.foreground #806a8b --header.foreground #aa97b4 --text.foreground #c9b8d1 --cursor-text.foreground #f3eaf7 --match.foreground #aa97b4 --placeholder.foreground #806a8b  --prompt  > --indicator ◆ --selected-prefix  ◉  --unselected-prefix  ○  --placeholder こんにちは..."
+CONFIG_GUM_INPUT_OPTS="--prompt.foreground #aa97b4 --cursor.foreground #e0cfe8 --placeholder こんにちは... --cursor.mode blink"
+CONFIG_GUM_PAGER_OPTS="--foreground #c9b8d1 --line-number.foreground #806a8b --match.foreground #aa97b4 --match-highlight.foreground #100814 --match-highlight.background #aa97b4 --help.foreground #806a8b --show-line-numbers --soft-wrap --border-foreground #aa97b4"
+CONFIG_GUM_SPIN_OPTS="--spinner dot --spinner.foreground #aa97b4 --title.foreground #a18da9  --align left"
+CONFIG_GUM_CONFIRM_OPTS="--prompt.foreground #aa97b4 --selected.foreground #100814 --selected.background #aa97b4 --unselected.foreground #a18da9"
 
 # Custom options passed directly to fzf
 CONFIG_FZF_HEADER="\
@@ -98,22 +90,23 @@ CONFIG_FZF_OPTS="
   --border
   --scheme=history
   --style=full
-  --color=bg+:#110b0d
-  --color=bg:#110b0d
-  --color=border:#f6d56a
-  --color=fg:#f6d56a
-  --color=gutter:#f6d56a
-  --color=header:#f6d56a
-  --color=hl+:#f6d56a
-  --color=hl:#f6d56a
-  --color=info:#f6d56a
-  --color=marker:#f6d56a
-  --color=pointer:#f6d56a
-  --color=prompt:#f6d56a
-  --color=query:#f6d56a
-  --color=scrollbar:#f6d56a
-  --color=separator:#f6d56a
-  --color=spinner:#f6d56a
+  --color=bg+:#4c3a55
+  --color=bg:#100814
+  --color=border:#806a8b
+  --color=fg:#c9b8d1
+  --color=fg+:#f3eaf7
+  --color=gutter:#100814
+  --color=header:#aa97b4
+  --color=hl+:#f3eaf7
+  --color=hl:#aa97b4
+  --color=info:#a18da9
+  --color=marker:#b9a7c2
+  --color=pointer:#f3eaf7
+  --color=prompt:#aa97b4
+  --color=query:#c9b8d1
+  --color=scrollbar:#806a8b
+  --color=separator:#806a8b
+  --color=spinner:#aa97b4
   --border=rounded
   --border-label=''
   --prompt=' >'
@@ -132,7 +125,7 @@ CONFIG_FZF_OPTS="
   --preview-window=border-rounded,left,35%,wrap
   --wrap"
 
-# Rofi config all are required to run rofi as a launcher
+  # Rofi config all are required to run rofi as a launcher
 # get the official ones from https://github.com/Benexl/yt-x
 CONFIG_ROFI_THEME_MAIN=""
 CONFIG_ROFI_THEME_PREVIEW=""

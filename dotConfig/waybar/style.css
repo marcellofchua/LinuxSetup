@@ -15,7 +15,7 @@
  *   ========================================= */
 
 window#waybar {
-  background-color: #1E1A1A;
+  background-color: #100814;
   transition-property: background-color;
 }
 
@@ -28,7 +28,7 @@ window#waybar.hidden {
  *   ========================================= */
 
 #workspaces {
-background-color: #E8D5D5;
+background-color: #C9B8D1;
 }
 
 #workspaces button {
@@ -38,24 +38,24 @@ box-shadow: inset 0 -3px transparent;
 padding: 0 15px;
 margin: 0;
 border-radius: 0;
-background-color: #1E1A1A;
-color: #E8D5D5;
+background-color: #100814;
+color: #C9B8D1;
 }
 
 #workspaces button.active {
-color: #1E1A1A;
-background-color: #E8D5D5;
+color: #100814;
+background-color: #C9B8D1;
 }
 
 #workspaces button:hover {
 box-shadow: inherit;
 text-shadow: inherit;
-color: #E8D5D5;
-background-color: #1E1A1A;
+color: #C9B8D1;
+background-color: #100814;
 }
 
 #workspaces button.urgent {
-background-color: #1E1A1A;
+background-color: #100814;
 }
 
 /* =========================================
@@ -67,8 +67,8 @@ background-color: #1E1A1A;
 #tray {
 margin: 0 5px;
 padding: 0 10px;
-background-color: #1E1A1A;
-color: #E8D5D5;
+background-color: #100814;
+color: #C9B8D1;
 }
 
 /* =========================================
@@ -85,19 +85,19 @@ margin: 0;
 
 #battery {
 margin: 0;
-background-color: #E8D5D5;
-color: #1E1A1A;
+background-color: #100814;
+color: #35353D;
 }
 
 #battery.warning,
 #battery.critical {
-background-color: #E8D5D5;
-color: #1E1A1A;
+background-color: #C9B8D1;
+color: #100814;
 }
 
 #battery.charging {
-background-color: #1A1E1E;
-color: #E8D5D5;
+background-color: #35353D;
+color: #100814;
 }
 
 /* =========================================
@@ -107,7 +107,7 @@ color: #E8D5D5;
 #cava {
 padding: 0 8px;
 font-family: monospace;
-font-size: 14px;
+font-size: 12px;
 }
 
 /* =========================================
@@ -116,10 +116,10 @@ font-size: 14px;
 
 tooltip {
   padding: 15px;
-  background-color: #1E1A1A;
+  background-color: #100814;
 }
 
 tooltip label {
   padding: 15px;
-  background-color: #1E1A1A;
+  background-color: #100814;
 }

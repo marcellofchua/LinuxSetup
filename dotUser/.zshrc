@@ -1,6 +1,6 @@
-#######################
-### ZSH SETUP START ###
-#######################
+###############################
+### ZSH CONFIGURATION START ###
+
 if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
@@ -20,13 +20,13 @@ export PATH="/home/$USER/.local/bin:$PATH"
 # ZSH Patina Syntax Highlighting
 eval "$(zsh-patina activate)"
 
-#####################
-### ZSH SETUP END ###
-#####################
 
-########################
-### START of ALIASES ###
-########################
+### ZSH CONFIGURATION END ###
+#############################
+
+#####################
+### ALIASES START ###
+
 # Terminal Defaults
 alias hypr="start-hyprland"
 alias ls="eza -x --color=auto"
@@ -34,38 +34,32 @@ alias grep="grep --color=auto"
 alias date="date +%D' '%A' '%r"
 alias yz="yazi"
 alias ka="killall"
-alias e="exit"
-alias sd="shutdown -h now"
 
 # Shortcuts
 alias bs="brightnessctl s"
 alias klok="tty-clock -scbtnr"
 alias audio="sh ~/.tmux-audio.sh"
+alias sd="shutdown -h now"
+alias e="exit"
 
 # Tools
 alias ff="fastfetch
 todo list"
 alias tra="trans"
+alias bs='brightnessctl s'
 alias madc="mullvad connect"
 alias madd="mullvad disconnect"
 alias mads="mullvad status"
 alias mada="mullvad account"
-alias update-grub="sudo grub-mkconfig -o /boot/grub/grub.cfg"
+alias thm="sudo openvpn ~/Documents/TryHackMe/us-west-2-MetaBlntsmken-premium.ovpn"
 
 # Configuration Files
 alias hc="sudo nano ~/.config/hypr/hyprland.lua"
 alias zc="sudo nano ~/.zshrc"
 
-######################
-### END of ALIASES ###
-######################
 
-#############
-### TOOLS ###
-#############
-# hex2rgba
-source ~/.tools/hex2rgba.sh
+### ALIASES ###
+###############
 
-### END OF .ZSHRC ###
 clear
-ff
+fastfetch

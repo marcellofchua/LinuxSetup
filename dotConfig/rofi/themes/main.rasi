@@ -1,15 +1,15 @@
 * {
     font: "JetBrains Mono";
 
-    bg0: #1E1A1AFF;
-    bg1: #E8D5D5FF;
-    bg2: #BF74D6FF;
-    bg3: #8FAE7EFF;
+    bg0: #100814FF;
+    bg1: #C9B8D1FF;
+    bg2: #33243BFF;
+    bg3: #4B3954FF;
 
-    fg0: #1E1A1AFF;
-    fg1: #E8D5D5FF;
-    fg2: #BF74D6FF;
-    fg3: #8FAE7EFF;
+    fg0: #100814FF;
+    fg1: #C9B8D1FF;
+    fg2: #33243BFF;
+    fg3: #4B3954FF;
 }
 
 @import "template/main-template.rasi"

@@ -1,6 +1,5 @@
 configuration {
   show-icons:         true;
-  icon-theme:         "Chicago95";
 }
 
-@theme "/home/xue/.config/rofi/themes/main.rasi"
+@theme "/home/$USER/.config/rofi/themes/main.rasi"

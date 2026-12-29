@@ -191,7 +191,7 @@ hl.config({
 ----------------
 hl.config({
     misc = {
-	background_color = "0x111c1a14",
+	background_color = "0x11100814",
         force_default_wallpaper = 0,    -- Set to 0 or 1 to disable the anime mascot wallpapers
         disable_hyprland_logo   = true, -- If true disables the random hyprland logo / anime girl background. :(
 	disable_splash_rendering	= true
@@ -245,19 +245,23 @@ hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("hyprshot -m region"))
+
 -- Window Controls
 hl.bind(mainMod .. " + T", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
+
 -- Shaders
 hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd("hyprshade toggle ~/.config/hypr/shaders/reading_mode.glsl"))
 hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("hyprshade toggle ~/.config/hypr/shaders/invert.glsl"))
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("hyprshade toggle ~/.config/hypr/shaders/clarity_inefficient.glsl"))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("hyprshade toggle ~/.config/hypr/shaders/outdoor.glsl"))
+
 -- Program Shortcuts
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("killall waybar || waybar"), { release = true })
-hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("firefox"))
+hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("librewolf"))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
+hl.bind(mainMod .. " + K", hl.dsp.exec_cmd("dakhilsaver"))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("vesktop"))
 
 -- Move focus with mainMod + arrow keys

@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+runner="${DAKHILSAVER_RUNNER:-$HOME/.local/bin/dakhilsaver-run}"
+class_prefix="org.hypr_tty_dakhilsaver"
+
+for cmd in hyprctl jq kitty; do
+    if ! command -v "$cmd" >/dev/null 2>&1; then
+        echo "Missing dependency: $cmd" >&2
+        exit 1
+    fi
+done
+
+if [[ ! -x "$runner" ]]; then
+    echo "Dakhilsaver runner not found or not executable: $runner" >&2
+    exit 1
+fi
+
+# Avoid launching another set while a screensaver window is open.
+if hyprctl clients -j | jq -e \
+    --arg prefix "$class_prefix" \
+    'any(.[]; (.class // "") | startswith($prefix))' >/dev/null; then
+    exit 0
+fi
+
+monitors_json="$(hyprctl monitors -j)"
+mapfile -t monitors < <(jq -r '.[].name' <<< "$monitors_json")
+original_monitor="$(jq -r '.[] | select(.focused) | .name' <<< "$monitors_json" | head -n 1)"
+
+if ((${#monitors[@]} == 0)); then
+    echo "No active monitors detected." >&2
+    exit 1
+fi
+
+for monitor in "${monitors[@]}"; do
+    # Output names normally contain letters, numbers, hyphens and underscores.
+    # Reject unusual names rather than inserting them into a Lua expression.
+    if [[ ! "$monitor" =~ ^[[:alnum:]_.-]+$ ]]; then
+        echo "Skipping unsupported monitor name: $monitor" >&2
+        continue
+    fi
+
+    suffix="${monitor//[^A-Za-z0-9_]/_}"
+    class="${class_prefix}.${suffix}"
+
+    # Focus the target monitor before creating its window.
+    hyprctl dispatch "hl.dsp.focus({ monitor = '$monitor' })" >/dev/null
+
+    kitty --class "$class" \
+        --override font_size=18 \
+        --override window_padding_width=0 \
+        -e "$runner" &
+
+    # Wait for this particular window to appear.
+    address=""
+    for ((attempt=0; attempt<50; attempt++)); do
+        address="$(hyprctl clients -j | jq -r \
+            --arg class "$class" \
+            '.[] | select(.class == $class) | .address' | head -n 1)"
+        [[ -n "$address" ]] && break
+        sleep 0.1
+    done
+
+    if [[ -z "$address" ]]; then
+        echo "Window did not appear for monitor: $monitor" >&2
+        continue
+    fi
+
+    # Address is supplied by Hyprland, but validate before embedding in Lua.
+    if [[ ! "$address" =~ ^0x[0-9a-fA-F]+$ ]]; then
+        echo "Unexpected window address: $address" >&2
+        continue
+    fi
+
+    hyprctl dispatch \
+        "hl.dsp.window.move({ monitor = '$monitor', window = 'address:$address' })" >/dev/null
+    hyprctl dispatch \
+        "hl.dsp.window.fullscreen({ mode = 'fullscreen', action = 'set', window = 'address:$address' })" >/dev/null
+done
+
+if [[ "$original_monitor" =~ ^[[:alnum:]_.-]+$ ]]; then
+    hyprctl dispatch \
+        "hl.dsp.focus({ monitor = '$original_monitor' })" >/dev/null
+fi

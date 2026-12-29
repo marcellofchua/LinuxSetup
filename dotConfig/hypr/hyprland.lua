@@ -243,9 +243,10 @@ hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 
 -- Shaders
-hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd("hyprshade toggle ~/.config/hypr/shaders/reading_mode.glsl"))
+hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("hyprshade toggle ~/.config/hypr/shaders/matte.glsl"))
+hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd("hyprshade toggle ~/.config/hypr/shaders/eink-dark.glsl"))
 hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("hyprshade toggle ~/.config/hypr/shaders/invert.glsl"))
-hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("hyprshade toggle ~/.config/hypr/shaders/clarity_inefficient.glsl"))
+hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("hyprshade toggle ~/.config/hypr/shaders/night.glsl"))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("hyprshade toggle ~/.config/hypr/shaders/outdoor.glsl"))
 
 -- Program Shortcuts

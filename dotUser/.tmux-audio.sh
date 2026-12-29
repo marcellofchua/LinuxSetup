@@ -2,37 +2,31 @@
 
 SESSION_NAME="Audio"
 
-### Step 0: Check if tmux session already exists
-if tmux has-session -t $SESSION_NAME 2>/dev/null; then
-	echo "Session $SESSION_NAME already exists."
-	tmux attach-session -t $SESSION_NAME
+### Check if the session already exists
+if tmux has-session -t "$SESSION_NAME" 2>/dev/null; then
+    echo "Session $SESSION_NAME already exists."
+    tmux attach-session -t "$SESSION_NAME"
 else
+    ### Create the session
+    tmux new-session -d -s "$SESSION_NAME"
 
-### Step 1: Create tmux sessions if it doesn't exist yet
-	tmux new-session -d -s Audio
+    ### Configure panes
+    # Right column: 20% of the width; left column: 80%.
+    tmux split-window -h -l 20%
 
-### Configure Windows
-	tmux split-window -h
-	tmux split-window -v
-	tmux select-pane -t 0
-	tmux split-window -v
-	tmux resize-pane -U 30
+    # Split the right column between kew and cava.
+    tmux split-window -v
 
-### Start pulsemixer
-	tmux send-keys -t 0 pulsemixer ENTER
+    # Split the left column: pulsemixer gets 20%, yt-x gets 80%.
+    tmux select-pane -t 0
+    tmux split-window -v -l 80%
 
-### Start yt-x
-	tmux select-pane -t 1
-	tmux send-keys -t 1 yt-x ENTER
+    ### Start programs
+    tmux send-keys -t 0 pulsemixer ENTER
+    tmux send-keys -t 1 yt-x ENTER
+    tmux send-keys -t 2 kew ENTER
+    tmux send-keys -t 3 cava ENTER
 
-### Start klok
-	tmux select-pane -t 2
-	tmux send-keys -t 2 kew ENTER
-
-### Start cava
-	tmux select-pane -t 3
-	tmux send-keys -t 3 cava ENTER
-
-### Step 2: Attach to tmux sessions
-	tmux attach-session -t $SESSION_NAME
+    ### Attach to the session
+    tmux attach-session -t "$SESSION_NAME"
 fi

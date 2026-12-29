@@ -3,11 +3,11 @@
  *   ========================================= */
 
 * {
-  border: none;
-  border-radius: 0;
-  min-height: 0;
-  font-family: JetBrainsMono Nerd Font;
-  font-size: 15px;
+	border: none;
+	border-radius: 0;
+	min-height: 0;
+	font-family: JetBrainsMono Nerd Font;
+	font-size: 15px;
 }
 
 /* =========================================
@@ -15,12 +15,12 @@
  *   ========================================= */
 
 window#waybar {
-  background-color: #100814;
-  transition-property: background-color;
+	background-color: #100814;
+	transition-property: background-color;
 }
 
 window#waybar.hidden {
-  opacity: 1;
+	opacity: 1;
 }
 
 /* =========================================
@@ -28,34 +28,34 @@ window#waybar.hidden {
  *   ========================================= */
 
 #workspaces {
-background-color: #C9B8D1;
+	background-color: #C9B8D1;
 }
 
 #workspaces button {
-all: initial;
-min-width: 0;
-box-shadow: inset 0 -3px transparent;
-padding: 0 15px;
-margin: 0;
-border-radius: 0;
-background-color: #100814;
-color: #C9B8D1;
+	all: initial;
+	min-width: 0;
+	box-shadow: inset 0 -3px transparent;
+	padding: 0 15px;
+	margin: 0;
+	border-radius: 0;
+	background-color: #100814;
+	color: #C9B8D1;
 }
 
 #workspaces button.active {
-color: #100814;
-background-color: #C9B8D1;
+	color: #C9B8D1;
+	background-color: #100814;
 }
 
 #workspaces button:hover {
-box-shadow: inherit;
-text-shadow: inherit;
-color: #C9B8D1;
-background-color: #100814;
+	box-shadow: inherit;
+	text-shadow: inherit;
+	color: #C9B8D1;
+	background-color: #100814;
 }
 
 #workspaces button.urgent {
-background-color: #100814;
+	background-color: #100814;
 }
 
 /* =========================================
@@ -65,10 +65,10 @@ background-color: #100814;
 #battery,
 #clock,
 #tray {
-margin: 0 5px;
-padding: 0 10px;
-background-color: #100814;
-color: #C9B8D1;
+	margin: 0 5px;
+	padding: 0 10px;
+	background-color: #100814;
+	color: #C9B8D1;
 }
 
 /* =========================================
@@ -76,7 +76,7 @@ color: #C9B8D1;
  *   ========================================= */
 
 #clock {
-margin: 0;
+	margin: 0;
 }
 
 /* =========================================
@@ -84,20 +84,20 @@ margin: 0;
  *   ========================================= */
 
 #battery {
-margin: 0;
-background-color: #100814;
-color: #35353D;
+	margin: 0;
+	background-color: #100814;
+	color: #100814;
 }
 
 #battery.warning,
 #battery.critical {
-background-color: #C9B8D1;
-color: #100814;
+	background-color: #C9B8D1;
+	color: #C9B8D1;
 }
 
 #battery.charging {
-background-color: #35353D;
-color: #100814;
+	background-color: #100814;
+	color: #C9B8D1;
 }
 
 /* =========================================
@@ -105,9 +105,11 @@ color: #100814;
  *   ========================================= */
 
 #cava {
-padding: 0 8px;
-font-family: monospace;
-font-size: 12px;
+	padding: 0 8px;
+	color: #C9B8D1;
+	background-color: #100814;
+	font-family: monospace;
+	font-size: 12px;
 }
 
 /* =========================================

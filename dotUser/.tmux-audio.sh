@@ -23,11 +23,11 @@ else
 
 ### Start yt-x
 	tmux select-pane -t 1
-	tmux send-keys -t 1 bluetui ENTER
+	tmux send-keys -t 1 yt-x ENTER
 
 ### Start klok
 	tmux select-pane -t 2
-	tmux send-keys -t 2 peaclock ENTER
+	tmux send-keys -t 2 kew ENTER
 
 ### Start cava
 	tmux select-pane -t 3

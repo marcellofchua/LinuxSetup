@@ -2,31 +2,32 @@
 
 SESSION_NAME="Audio"
 
-### Check if the session already exists
 if tmux has-session -t "$SESSION_NAME" 2>/dev/null; then
     echo "Session $SESSION_NAME already exists."
     tmux attach-session -t "$SESSION_NAME"
 else
-    ### Create the session
     tmux new-session -d -s "$SESSION_NAME"
 
-    ### Configure panes
-    # Right column: 20% of the width; left column: 80%.
-    tmux split-window -h -l 20%
+    # The original pane becomes the bottom-left yt-x pane.
+    YTX_PANE=$(tmux display-message -p -t "$SESSION_NAME:" '#{pane_id}')
 
-    # Split the right column between kew and cava.
-    tmux split-window -v
+    # Create the right column.
+    KEW_PANE=$(tmux split-window -h -l 20% \
+        -t "$YTX_PANE" -P -F '#{pane_id}')
 
-    # Split the left column: pulsemixer gets 20%, yt-x gets 80%.
-    tmux select-pane -t 0
-    tmux split-window -v -l 80%
+    # Give cava 30% of the right column's height.
+    CAVA_PANE=$(tmux split-window -v -l 30% \
+        -t "$KEW_PANE" -P -F '#{pane_id}')
 
-    ### Start programs
-    tmux send-keys -t 0 pulsemixer ENTER
-    tmux send-keys -t 1 yt-x ENTER
-    tmux send-keys -t 2 kew ENTER
-    tmux send-keys -t 3 cava ENTER
+    # Give pulsemixer 20% of the left column's height.
+    PULSE_PANE=$(tmux split-window -v -b -l 20% \
+        -t "$YTX_PANE" -P -F '#{pane_id}')
 
-    ### Attach to the session
+    tmux send-keys -t "$PULSE_PANE" pulsemixer ENTER
+    tmux send-keys -t "$YTX_PANE" yt-x ENTER
+    tmux send-keys -t "$KEW_PANE" kew ENTER
+    tmux send-keys -t "$CAVA_PANE" cava ENTER
+
+    tmux select-pane -t "$YTX_PANE"
     tmux attach-session -t "$SESSION_NAME"
 fi

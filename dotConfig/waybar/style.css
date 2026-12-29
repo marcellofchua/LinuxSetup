@@ -91,7 +91,7 @@ window#waybar.hidden {
 
 #battery.warning,
 #battery.critical {
-	background-color: #C9B8D1;
+	background-color: #100814;
 	color: #C9B8D1;
 }
 

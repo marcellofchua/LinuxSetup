@@ -60,8 +60,8 @@ CONFIG_TERMINAL_EXEC=""
 CONFIG_NOTIFICATION_DURATION="5"
 
 # Directory where downloads are saved
-# Default: /home/xue/Videos/
-CONFIG_DOWNLOAD_DIR="/home/xue/Videos/"
+# Default: /home/$USER/Videos/
+CONFIG_DOWNLOAD_DIR="/home/$USER/Videos/"
 CONFIG_DOWNLOADS_ENUMERATE="false"
 
 # Automatically check for script updates on startup
@@ -134,5 +134,4 @@ CONFIG_ROFI_THEME_CONFIRM=""
 CONFIG_ROFI_THEME_PAGER=""
 
 # Number of days to keep cached preview images, playlists, and logs
-# Default: 3
 CONFIG_CACHE_RETENTION_DAYS="7"

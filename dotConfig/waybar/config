@@ -2,7 +2,7 @@
     "layer": "top",
     "position": "top",
     "spacing": 0,
-    "height": 32,
+    "height": 24,
     "modules-left": [
         "hyprland/workspaces"
     ],
@@ -30,8 +30,8 @@
             "7": "七",
             "8": "八",
             "9": "九",
-            "active": "🐧",
-            "urgent": "⚠️",
+            "active": "⬟",
+            "urgent": "⚠",
         },
         "persistent-workspaces": {
             "1": [],
@@ -39,18 +39,21 @@
     },
 
     "cava": {
-    "framerate": 30,
-    "autosens": 1,
-    "bars": 12,
+    "framerate": 60,
+	"autosens": 0,
+    "sensitivity": 1,
+    "bars": 36,
     "method": "pulse",
     "source": "auto",
     "stereo": true,
-    "noise_reduction": 0.77,
+	"reverse": false,
+    "noise_reduction": 0.5,
+	"bar_delimiter": 0,
     "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"]
     },
 
     "tray": {
-        "spacing": 10
+        "spacing": 0,
     },
     "clock": {
         "tooltip-format": "{calendar}",

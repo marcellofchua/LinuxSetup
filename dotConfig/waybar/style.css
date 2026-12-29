@@ -86,7 +86,7 @@ window#waybar.hidden {
 #battery {
 	margin: 0;
 	background-color: #100814;
-	color: #100814;
+	color: #C9B8D1;
 }
 
 #battery.warning,

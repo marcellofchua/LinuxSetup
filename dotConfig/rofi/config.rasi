@@ -2,4 +2,4 @@ configuration {
   show-icons:         true;
 }
 
-@theme "/home/$USER/.config/rofi/themes/main.rasi"
+@theme "/home/xue/.config/rofi/themes/main.rasi"

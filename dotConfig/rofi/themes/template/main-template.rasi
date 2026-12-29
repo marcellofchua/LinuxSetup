@@ -12,9 +12,12 @@
 window {
     location:       north;
     y-offset:       calc(240px);
-    width:          1200;
+    width:          800;
     border-radius:  0px;
     background-color:   @bg0;
+    border:             2px;
+    border-color:       #4B3954;
+    padding: 6px;
 }
 
 mainbox {
@@ -89,4 +92,3 @@ element-icon {
 element-text {
     text-color: inherit;
 }
-

@@ -77,15 +77,6 @@ hl.monitor({
     scale	= 1,
 })
 
--- LEFT MONITOR
-hl.monitor({
-    output	= "HDMI-A-1",
-    mode	= "1920x1080@60.00Hz",
-    position	= "-1920x0",
-    transform	= 0,
-    scale	= 1,
-})
-
 -- RIGHT MONITOR
 hl.monitor({
     output	= "HDMI-A-1",
@@ -261,7 +252,7 @@ hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("hyprshade toggle ~/.config/hypr/shad
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("killall waybar || waybar"), { release = true })
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("librewolf"))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
-hl.bind(mainMod .. " + K", hl.dsp.exec_cmd("dakhilsaver"))
+hl.bind(mainMod .. " + K", hl.dsp.exec_cmd("~/.local/bin/dakhilsaver-multimon"))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("vesktop"))
 
 -- Move focus with mainMod + arrow keys

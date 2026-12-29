@@ -1,0 +1,23 @@
+# Kitty theme
+background = #100814
+foreground = #c9b8d1
+cursor-color = #e0cfe8
+selection-background = #4c3a55
+selection-foreground = #f3eaf7
+
+palette = 0=#100814
+palette = 1=#35253d
+palette = 2=#403048
+palette = 3=#4b3954
+palette = 4=#574360
+palette = 5=#634e6c
+palette = 6=#705b79
+palette = 7=#a18da9
+palette = 8=#4c3a55
+palette = 9=#6a5375
+palette = 10=#806a8b
+palette = 11=#95809f
+palette = 12=#aa97b4
+palette = 13=#b9a7c2
+palette = 14=#c9b8d1
+palette = 15=#f3eaf7
